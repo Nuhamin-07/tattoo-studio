@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bebas_Neue, Geist, Geist_Mono, Libre_Baskerville, Permanent_Marker } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
+import TattooCursor from "@/components/tattoo-cursor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,6 +14,25 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const condensedFont = Bebas_Neue({
+  variable: "--font-condensed",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const serifItalicFont = Libre_Baskerville({
+  variable: "--font-serif-italic",
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+});
+
+const headlineFont = Permanent_Marker({
+  variable: "--font-headline-brush",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -39,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${headlineFont.variable} ${serifItalicFont.variable} ${condensedFont.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -48,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <TooltipProvider>
             <Navbar />
+            <TattooCursor />
             {children}
           </TooltipProvider>
         </ThemeProvider>
