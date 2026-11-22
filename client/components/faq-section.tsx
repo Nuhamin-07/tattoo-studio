@@ -44,6 +44,46 @@ const faqs = [
     answer:
       "A deposit is usually needed to secure your appointment. Confirm the current amount when you book.",
   },
+  {
+    question: "Can I bring my own design?",
+    answer:
+      "Yes. Bring your reference images or a sketch. Your artist will review it, suggest changes for placement and sizing, and make it work on skin.",
+  },
+  {
+    question: "Can I get a cover-up or rework?",
+    answer:
+      "Many older tattoos can be covered or reworked. Send a clear photo of the existing piece so the artist can judge what is possible before you book.",
+  },
+  {
+    question: "How long does a session take?",
+    answer:
+      "It depends on size and detail. Small pieces can take under an hour, while larger designs may need several sessions. Your artist will tell you the estimate during the consultation.",
+  },
+  {
+    question: "Can I bring a friend to my appointment?",
+    answer:
+      "Please check with the studio first. Space is limited, and guests are usually welcome as long as they wait quietly and follow studio rules.",
+  },
+  {
+    question: "Is tattooing safe?",
+    answer:
+      "We use single-use needles, sterilised equipment and disposable barriers for every client. Your artist will also explain the aftercare steps that keep healing safe.",
+  },
+  {
+    question: "Can I cancel or reschedule my appointment?",
+    answer:
+      "Yes, but please give as much notice as you can. Check the studio's cancellation terms when you book, since the deposit may depend on timing.",
+  },
+  {
+    question: "Do you tattoo over scars or on sensitive areas?",
+    answer:
+      "Your artist will assess the skin before you book. Some scars and sensitive areas need extra planning, so describe the area in your booking request.",
+  },
+  {
+    question: "How do I choose the right artist?",
+    answer:
+      "Look through the artist gallery for the style you like. Each artist specialises in different work, so choose the one whose portfolio matches your idea.",
+  },
 ];
 
 function FaqItem({ question, answer, isOpen, onToggle, index }: {
