@@ -1,22 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { MotionConfig, motion, useScroll, useTransform } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
+
+const links = [
+    { href: "/", label: "Home" },
+    { href: "/about-us", label: "About" },
+    { href: "/gallery", label: "Gallery" },
+    { href: "/artists", label: "Artists" },
+    { href: "/contact-us", label: "Contact" },
+];
+
+const homeLinks = [
+    { href: "/", label: "Home" },
+    { href: "/contact-us", label: "Locations" },
+    { href: "/artists", label: "Artists" },
+    { href: "/appointment", label: "Walk-Ins" },
+];
 
 export default function Navbar() {
     const pathname = usePathname();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-    const links = [
-        { href: "/", label: "Home" },
-        { href: "/about-us", label: "About" },
-        { href: "/gallery", label: "Gallery" },
-        { href: "/artists", label: "Artists" },
-        { href: "/contact-us", label: "Contact" },
-    ];
+    if (pathname === "/") return null;
 
     return (
         <header className="sticky top-0 z-50 border-b border-gray-200/80 bg-white/95 backdrop-blur dark:border-gray-800/80 dark:bg-gray-950/95 transition-colors">
@@ -116,5 +126,78 @@ export default function Navbar() {
                 </div>
             )}
         </header>
+    );
+}
+
+const navItemVariants = {
+    hidden: { opacity: 0, y: -18, filter: "blur(8px)" },
+    show: (index: number) => ({
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        transition: { duration: 0.9, delay: 0.12 * index, ease: [0.22, 1, 0.36, 1] as const },
+    }),
+};
+
+export function HomeNavbar() {
+    const pathname = usePathname();
+    const headerRef = useRef<HTMLElement>(null);
+    // Progress runs 0 -> 1 as the bar slides up and docks at the top of the screen.
+    const { scrollYProgress } = useScroll({ target: headerRef, offset: ["start end", "start start"] });
+    const headerBackground = useTransform(scrollYProgress, [0, 1], ["rgba(0,0,0,0.55)", "rgba(0,0,0,0.96)"]);
+
+    return (
+        <MotionConfig reducedMotion="user">
+            <motion.header
+                ref={headerRef}
+                id="home-navigation"
+                style={{ backgroundColor: headerBackground }}
+                className="sticky top-0 z-50 text-white backdrop-blur-md"
+            >
+                <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-center px-3 sm:px-6 lg:px-8">
+                    <nav
+                        aria-label="Primary navigation"
+                        className="flex items-center justify-center gap-1 sm:gap-6 md:gap-12"
+                        style={{ fontFamily: "var(--font-headline-brush)" }}
+                    >
+                        {homeLinks.map((link, index) => {
+                            const isActive = pathname === link.href;
+
+                            return (
+                                <motion.div
+                                    key={link.href}
+                                    custom={index}
+                                    variants={navItemVariants}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.6 }}
+                                >
+                                    <Link
+                                        href={link.href}
+                                        aria-current={isActive ? "page" : undefined}
+                                        className={`group relative block rounded-sm px-1 py-2 text-lg font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d999] sm:px-2 sm:text-2xl md:text-3xl ${isActive
+                                                ? "text-[#e6c987]"
+                                                : "text-white/80 hover:text-[#f1d999]"
+                                            }`}
+                                    >
+                                        <span className="relative inline-block transition-[transform,text-shadow] duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-110 group-hover:[text-shadow:0_0_22px_rgba(230,201,135,0.55)]">
+                                            {link.label}
+                                        </span>
+
+                                        <span
+                                            aria-hidden="true"
+                                            className={`absolute inset-x-1 -bottom-0.5 h-[2px] origin-center rounded-full bg-gradient-to-r from-transparent via-[#f1d999] to-transparent transition-transform duration-500 ease-out ${isActive
+                                                    ? "scale-x-100"
+                                                    : "scale-x-0 group-hover:scale-x-100"
+                                                }`}
+                                        />
+                                    </Link>
+                                </motion.div>
+                            );
+                        })}
+                    </nav>
+                </div>
+            </motion.header>
+        </MotionConfig>
     );
 }
