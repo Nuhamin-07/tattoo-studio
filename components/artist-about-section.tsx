@@ -10,10 +10,10 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 const artist = {
   name: "Kidus",
   photos: [
-    "/images/artists/alem.jpg",
-    "/images/artists/dawit.jpg",
-    "/images/artists/dereje.jpg",
-    "/images/artists/selam.jpg",
+    "/images/artists/kidus.jpg",
+    "/images/artists/kidus.jpg",
+    "/images/artists/kidus.jpg",
+    "/images/artists/kidus.jpg",
   ],
   stats: [
     { value: 12, suffix: "+", label: "Years tattooing" },
