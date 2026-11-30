@@ -1,281 +1,114 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Heart,
-  Palette,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import ServiceSection from "@/components/service-section";
+import HeroImageTrail, { AnimatedHeroHeadline } from "@/components/hero-interactions";
+import { ScrollParallax } from "@/components/scroll-parallax";
+import { HeroTilt } from "@/components/hero-tilt";
+import LocationsSection from "@/components/locations-section";
+import MissionSection from "@/components/mission-section";
+import BlogSection from "@/components/blog-section";
+import FaqSection from "@/components/faq-section";
+import ArtistAboutSection from "@/components/artist-about-section";
+import { HomeNavbar } from "@/components/Navbar";
 import Gallery from "@/components/gallery-preview";
 import Footer from "@/components/footer";
-import artists from "@/data/artists";
-
-const reasons = [
-  {
-    title: "Experienced Artists",
-    description:
-      "Our artists bring different styles and creative perspectives to every tattoo.",
-    icon: Sparkles,
-  },
-  {
-    title: "Custom Designs",
-    description:
-      "Every tattoo is created around your idea, style, placement, and personal story.",
-    icon: Palette,
-  },
-  {
-    title: "Professional Studio",
-    description:
-      "We provide a clean, comfortable, and professional environment for every client.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Your Story Matters",
-    description:
-      "We take the time to understand your vision and create artwork that feels uniquely yours.",
-    icon: Heart,
-  },
-];
 
 export default function Home() {
   return (
     <main className="w-full">
       {/* Hero */}
-      <section className="relative min-h-[70vh] sm:min-h-[80vh] w-full overflow-hidden">
-        <Image
-          src="/images/tattoo-artist-one.jpg"
-          alt="Tattoo artist working on a client"
-          fill
-          priority
-          className="object-cover"
+      <section id="home-hero" className="relative isolate flex min-h-svh w-full items-center justify-center overflow-hidden bg-black">
+        <ScrollParallax className="absolute inset-0" distance={120} zoom={1.12}>
+          <HeroTilt className="absolute inset-0" innerClassName="absolute inset-0 scale-[1.03]" strength={2} windowTracking>
+            <Image
+              src="/images/studio-hero-wide.png"
+              alt=""
+              fill
+              preload
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </HeroTilt>
+        </ScrollParallax>
+
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-black/25"
         />
 
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-black/60" />
+        <HeroImageTrail />
 
-        {/* Hero Content */}
-        <div className="relative z-10 flex min-h-[70vh] sm:min-h-[80vh] items-center justify-center px-4 sm:px-6 py-16 sm:py-20 text-center">
-          <div className="max-w-4xl text-white">
-            <p className="mb-4 sm:mb-5 text-xs sm:text-sm font-medium uppercase tracking-[0.2em] sm:tracking-[0.25em] text-gray-300">
-              Custom Tattoo Studio
-            </p>
-
-            <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold leading-tight">
-              Ink That Tells
-              <br />
-              Your Story
-            </h1>
-
-            <p className="mx-auto mt-4 sm:mt-6 max-w-2xl text-sm sm:text-base leading-6 sm:leading-7 text-gray-300 md:text-lg">
-              Custom tattoos designed with intention and crafted
-              by artists who turn your ideas into something
-              uniquely yours.
-            </p>
-
-            <div className="mt-6 sm:mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link href="/appointment" className="w-full sm:w-auto">
-                <Button
-                  size="lg"
-                  className="w-full bg-white px-7 text-black hover:bg-gray-200 sm:w-auto"
-                >
-                  Book an Appointment
-                  <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
-                </Button>
-              </Link>
-
-              <Link href="/gallery" className="w-full sm:w-auto">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="w-full border-white bg-transparent px-7 text-white hover:bg-white hover:text-black sm:w-auto"
-                >
-                  View Our Work
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <ServiceSection />
-
-      {/* Gallery Preview */}
-      <section className="px-4 py-12 sm:py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center">
-            <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
-              Our Work
-            </p>
-
-            <h2 className="mt-2 sm:mt-3 text-2xl sm:text-3xl font-bold md:text-4xl text-gray-950 dark:text-white">
-              Recent Tattoos
-            </h2>
-
-            <p className="mx-auto mt-2 sm:mt-3 max-w-2xl text-sm sm:text-base text-gray-600 dark:text-gray-300">
-              A selection of tattoos created by our artists,
-              from delicate fine line pieces to bold custom
-              designs.
-            </p>
+        <ScrollParallax className="relative z-30 w-full" distance={-180} fade>
+        <div className="mx-auto flex w-full max-w-[100rem] -translate-y-12 flex-col sm:-translate-y-16 items-center px-5 py-10 text-center text-white sm:px-8 sm:py-12">
+          <div data-hero-protected className="-translate-y-4 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700 sm:-translate-y-5">
+            <HeroTilt className="mb-4 sm:mb-5">
+              <Image
+                src="/images/tatoo_logo.png"
+                alt="Kidula Tattoo Studio lion emblem"
+                width={360}
+                height={360}
+                sizes="(max-width: 640px) 224px, (max-width: 1024px) 320px, 360px"
+                className="size-56 object-contain motion-safe:animate-[logo-focus_1.8s_cubic-bezier(.22,1,.36,1)_both] sm:size-80 lg:size-[22.5rem]"
+              />
+            </HeroTilt>
           </div>
 
-          <div className="mt-8 sm:mt-10">
-            <Gallery />
-          </div>
+          <AnimatedHeroHeadline />
 
-          <div className="mt-8 text-center">
-            <Link
-              href="/gallery"
-              className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold transition text-gray-900 hover:text-black dark:text-gray-200 dark:hover:text-white hover:gap-3"
-            >
-              View Full Gallery
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Artists */}
-      <section className="px-4 py-12 sm:py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
-              Meet The Artists
-            </p>
-
-            <h2 className="mt-2 sm:mt-3 text-2xl sm:text-3xl font-bold md:text-4xl text-gray-950 dark:text-white">
-              The Artists Behind the Ink
-            </h2>
-
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-6 sm:leading-7 text-gray-600 dark:text-gray-300">
-              Our artists bring different styles, techniques, and creative
-              perspectives to every piece we create.
-            </p>
-          </div>
-
-          <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {artists.map((artist) => (
-              <Link
-                key={artist.name}
-                href={`/artists/${artist.name.toLowerCase()}`}
-                className="group"
-              >
-                <div className="overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-900 border border-transparent dark:border-gray-800">
-                  <div className="relative aspect-[4/5] overflow-hidden">
-                    <Image
-                      src={artist.image}
-                      alt={artist.name}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                </div>
-
-                <div className="mt-4">
-                  <h3 className="text-lg font-semibold text-gray-950 dark:text-white">
-                    {artist.name}
-                  </h3>
-
-                  <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    {artist.role}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-8 sm:mt-10 text-center">
+          <div data-hero-protected className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700 motion-safe:delay-300 mt-8 grid w-full max-w-3xl grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2">
             <Link
               href="/artists"
-              className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold transition-all text-gray-900 hover:text-black dark:text-gray-200 dark:hover:text-white hover:gap-3"
+              className="inline-flex min-h-[4.5rem] items-center justify-center border-2 border-[#f0cc77] bg-black/45 px-7 py-5 text-base font-semibold uppercase tracking-[0.13em] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#ffe7aa] hover:bg-[#c6a567] hover:text-black hover:shadow-[0_12px_30px_rgba(198,165,103,0.32)] active:translate-y-0 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d999] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:text-lg"
             >
-              Meet All Artists
-              <ArrowRight className="h-4 w-4" />
+              Meet the Artists
+            </Link>
+            <Link
+              href="/appointment"
+              className="inline-flex min-h-[4.5rem] items-center justify-center border-2 border-[#f0cc77] bg-[#c6a567]/15 px-7 py-5 text-base font-semibold uppercase tracking-[0.13em] text-white shadow-[0_0_0_1px_rgba(198,165,103,0.25)] transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:scale-[1.05] hover:rotate-1 hover:border-white hover:bg-white hover:text-black hover:shadow-[0_0_32px_rgba(241,217,153,0.42)] active:scale-100 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d999] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:text-lg"
+            >
+              Walk-in Tattoos
             </Link>
           </div>
         </div>
+        </ScrollParallax>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="bg-gray-950 dark:bg-black px-4 py-12 sm:py-20 text-white sm:px-6 lg:px-8 border-t border-transparent dark:border-gray-900">
-        <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-gray-400">
-              Why Choose Us
-            </p>
+      <HomeNavbar />
 
-            <h2 className="mt-2 sm:mt-3 text-2xl sm:text-3xl font-bold md:text-4xl">
-              More Than Just a Tattoo
-            </h2>
+      {/* Our Mission */}
+      <MissionSection />
 
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-6 sm:leading-7 text-gray-400">
-              From the first conversation to the finished piece,
-              we focus on making your tattoo experience personal,
-              comfortable, and memorable.
-            </p>
-          </div>
+      {/* About the Artist */}
+      <ArtistAboutSection />
 
-          <div className="mt-8 sm:mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {reasons.map((reason) => {
-              const Icon = reason.icon;
+      {/* Our Locations */}
+      <LocationsSection />
 
-              return (
-                <div
-                  key={reason.title}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:bg-white/10 dark:border-gray-800 dark:bg-gray-900/60"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-black dark:bg-gray-100">
-                    <Icon className="h-5 w-5" />
-                  </div>
+      {/* Gallery Carousel */}
+      <section className="bg-black py-12 text-white sm:py-20">
+        <Gallery />
 
-                  <h3 className="mt-5 text-lg font-semibold text-white">
-                    {reason.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-6 text-gray-400">
-                    {reason.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+        <div className="mt-10 text-center">
+          <Link
+            href="/gallery"
+            className="group relative inline-flex items-center gap-3 overflow-hidden border-2 border-[#c6a567] px-9 py-4 text-sm font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-500 hover:text-black sm:text-base"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-[#f1d999] to-[#c6a567] transition-transform duration-500 ease-out group-hover:scale-x-100"
+            />
+            <span className="relative">View Full Gallery</span>
+            <ArrowRight className="relative h-5 w-5 transition-transform duration-500 ease-out group-hover:translate-x-2" />
+          </Link>
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="relative overflow-hidden bg-gray-100 dark:bg-gray-900/50 px-4 py-12 sm:py-20 sm:px-6 lg:px-8 border-t border-transparent dark:border-gray-800">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
-            Your Idea. Your Story. Your Ink.
-          </p>
+      {/* FAQ */}
+      <FaqSection />
 
-          <h2 className="mt-2 sm:mt-3 text-2xl sm:text-3xl font-bold md:text-4xl text-gray-950 dark:text-white">
-            Ready to Create Something Permanent?
-          </h2>
-
-          <p className="mx-auto mt-3 sm:mt-4 max-w-xl text-sm sm:text-base leading-6 sm:leading-7 text-gray-600 dark:text-gray-300">
-            Tell us about your idea and let&apos;s work together
-            to turn it into a tattoo you&apos;ll be proud to wear.
-          </p>
-
-          <div className="mt-6 sm:mt-7">
-            <Link href="/appointment">
-              <Button
-                size="lg"
-                className="bg-gray-950 text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 w-full sm:w-auto"
-              >
-                Book an Appointment
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Blog */}
+      <BlogSection />
 
       {/* Footer */}
       <Footer />

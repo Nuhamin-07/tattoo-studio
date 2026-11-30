@@ -128,3 +128,24 @@
     @apply bg-background text-foreground min-h-full flex flex-col w-full overflow-x-hidden;
   }
 }
+
+/* Custom tattoo cursor: hide the system pointer on fine-pointer devices, keep the text cursor for fields. */
+html.tattoo-cursor,
+html.tattoo-cursor * {
+  cursor: none !important;
+}
+
+html.tattoo-cursor input,
+html.tattoo-cursor textarea {
+  cursor: text !important;
+}
+
+@keyframes gallery-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes logo-focus {
+  0% { opacity: 0; filter: blur(14px); transform: scale(1.06); }
+  100% { opacity: 1; filter: blur(0); transform: scale(1); }
+}
